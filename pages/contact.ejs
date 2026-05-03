@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="description" content="Get in touch with us for inquiries and bookings.">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <!-- Header -->
+  <%- include('partials/header', { currentPage, language, i18n }) %>
+
+  <!-- Page Header -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white; padding: 3rem 0;">
+    <div class="container">
+      <h1><%= i18n['contact.title'] || 'Get In Touch' %></h1>
+      <p><%= i18n['contact.subtitle'] || 'We\'d love to hear from you' %></p>
+    </div>
+  </section>
+
+  <!-- Contact Content -->
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <!-- Contact Info -->
+        <div class="col-12 col-lg-6">
+          <div style="margin-bottom: var(--spacing-2xl);">
+            <h3><%= i18n['contact.info'] || 'Contact Information' %></h3>
+            
+            <div style="margin-bottom: var(--spacing-lg);">
+              <h5 style="color: var(--primary-green); margin-bottom: var(--spacing-sm);">📧 <%= i18n['contact.email'] || 'Email' %></h5>
+              <a href="mailto:info@vietnammountaintour.com" style="text-decoration: none; color: #0066cc;">
+                info@vietnammountaintour.com
+              </a>
+            </div>
+
+            <div style="margin-bottom: var(--spacing-lg);">
+              <h5 style="color: var(--primary-green); margin-bottom: var(--spacing-sm);">📱 <%= i18n['contact.phone'] || 'Phone' %></h5>
+              <a href="tel:+84123456789" style="text-decoration: none; color: #0066cc;">
+                +84 (0) 123 456 789
+              </a>
+            </div>
+
+            <div style="margin-bottom: var(--spacing-lg);">
+              <h5 style="color: var(--primary-green); margin-bottom: var(--spacing-sm);">📍 <%= i18n['contact.address'] || 'Address' %></h5>
+              <p style="margin: 0;">
+                Hanoi, Vietnam<br>
+                Southeast Asia
+              </p>
+            </div>
+
+            <div style="margin-bottom: var(--spacing-lg);">
+              <h5 style="color: var(--primary-green); margin-bottom: var(--spacing-sm);">🕐 <%= i18n['contact.hours'] || 'Business Hours' %></h5>
+              <p style="margin: 0;">
+                Monday - Friday: 9:00 AM - 6:00 PM (Vietnam Time)<br>
+                Saturday: 10:00 AM - 4:00 PM<br>
+                Sunday: Closed
+              </p>
+            </div>
+          </div>
+
+          <!-- Map -->
+          <div style="margin-bottom: var(--spacing-2xl);">
+            <h3><%= i18n['contact.location'] || 'Our Location' %></h3>
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.7463455234603!2d105.84136231532148!3d21.028507885968857!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sVietnamese%20Mountain%20Tour!2s" width="100%" height="300" style="border: 0; border-radius: var(--border-radius);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-12 col-lg-6">
+          <h3><%= i18n['contact.form'] || 'Send us a Message' %></h3>
+          
+          <form method="POST" action="/contact">
+            <!-- Name & Email Row -->
+            <div class="row">
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label for="name"><%= i18n['form.name'] || 'Full Name' %> *</label>
+                  <input type="text" id="name" name="name" required style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius);">
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label for="email"><%= i18n['form.email'] || 'Email Address' %> *</label>
+                  <input type="email" id="email" name="email" required style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius);">
+                </div>
+              </div>
+            </div>
+
+            <!-- Phone & Subject Row -->
+            <div class="row">
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label for="phone"><%= i18n['form.phone'] || 'Phone (optional)' %></label>
+                  <input type="tel" id="phone" name="phone" style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius);">
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label for="subject"><%= i18n['form.subject'] || 'Subject' %> *</label>
+                  <input type="text" id="subject" name="subject" required style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius);">
+                </div>
+              </div>
+            </div>
+
+            <!-- Tour Selection -->
+            <div class="form-group">
+              <label for="tourId"><%= i18n['form.tour'] || 'Interested Tour' %></label>
+              <select id="tourId" name="tourId" style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius);">
+                <option value="">-- <%= i18n['form.selectTour'] || 'Select a tour (optional)' %> --</option>
+                <% tours.forEach(tour => { %>
+                  <option value="<%= tour._id %>" <%= tourId === tour._id.toString() ? 'selected' : '' %>>
+                    <%= tour.name %> (<%= tour.location %>)
+                  </option>
+                <% }); %>
+              </select>
+            </div>
+
+            <!-- People & Budget Row -->
+            <div class="row">
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label for="numberOfPeople"><%= i18n['form.people'] || 'Number of People' %></label>
+                  <input type="number" id="numberOfPeople" name="numberOfPeople" min="1" style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius);">
+                </div>
+              </div>
+              <div class="col-12 col-md-6">
+                <div class="form-group">
+                  <label for="budget"><%= i18n['form.budget'] || 'Budget Range' %></label>
+                  <select id="budget" name="budget" style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius);">
+                    <option value="">-- <%= i18n['form.selectBudget'] || 'Select budget' %> --</option>
+                    <option value="$500 - $1000">$500 - $1000</option>
+                    <option value="$1000 - $2000">$1000 - $2000</option>
+                    <option value="$2000 - $5000">$2000 - $5000</option>
+                    <option value="$5000+">$5000+</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="form-group">
+              <label for="message"><%= i18n['form.message'] || 'Message' %> *</label>
+              <textarea id="message" name="message" rows="6" required style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius); font-family: inherit; resize: vertical;"></textarea>
+            </div>
+
+            <!-- Special Requests -->
+            <div class="form-group">
+              <label for="specialRequests"><%= i18n['form.requests'] || 'Special Requests' %></label>
+              <textarea id="specialRequests" name="specialRequests" rows="3" style="width: 100%; padding: var(--spacing-md); border: 1px solid #ddd; border-radius: var(--border-radius); font-family: inherit; resize: vertical;"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary" style="width: 100%; padding: 15px;">
+              <%= i18n['btn.send'] || 'Send Message' %>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="section" style="background-color: var(--neutral-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2><%= i18n['contact.faq'] || 'Frequently Asked Questions' %></h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <div class="card" style="margin-bottom: var(--spacing-lg);">
+            <h5 style="color: var(--primary-green); margin-bottom: var(--spacing-md);">
+              <%= i18n['faq.q1'] || 'How far in advance should I book?' %>
+            </h5>
+            <p>
+              <%= i18n['faq.a1'] || 'We recommend booking at least 2-4 weeks in advance to ensure availability and better rates.' %>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card" style="margin-bottom: var(--spacing-lg);">
+            <h5 style="color: var(--primary-green); margin-bottom: var(--spacing-md);">
+              <%= i18n['faq.q2'] || 'What is included in the tour price?' %>
+            </h5>
+            <p>
+              <%= i18n['faq.a2'] || 'Most tours include accommodation, meals, guide services, and entrance fees. Check individual tour details for specifics.' %>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card" style="margin-bottom: var(--spacing-lg);">
+            <h5 style="color: var(--primary-green); margin-bottom: var(--spacing-md);">
+              <%= i18n['faq.q3'] || 'What is your cancellation policy?' %>
+            </h5>
+            <p>
+              <%= i18n['faq.a3'] || 'Cancellations made 30+ days before the tour start date receive a full refund. Otherwise, standard terms apply.' %>
+            </p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card" style="margin-bottom: var(--spacing-lg);">
+            <h5 style="color: var(--primary-green); margin-bottom: var(--spacing-md);">
+              <%= i18n['faq.q4'] || 'Do you offer group discounts?' %>
+            </h5>
+            <p>
+              <%= i18n['faq.a4'] || 'Yes! Groups of 10 or more typically qualify for discounts. Contact us for a custom quote.' %>
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <%- include('partials/footer', { i18n }) %>
+
+  <script>
+    // Pre-fill tour if tourId is in URL
+    const urlParams = new URLSearchParams(window.location.search);
+    const tourId = urlParams.get('tour');
+    if (tourId) {
+      document.getElementById('tourId').value = tourId;
+    }
+  </script>
+</body>
+</html>

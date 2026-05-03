@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Vietnamese Mountain Tour</title>
+  <meta name="description" content="Learn about Vietnamese Mountain Tour, our mission, team, and commitment to providing authentic mountain experiences.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+  <style>
+    .mission-card {
+      text-align: center;
+      padding: var(--spacing-lg);
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .mission-icon {
+      font-size: 3rem;
+      margin-bottom: var(--spacing-md);
+    }
+
+    .team-member {
+      text-align: center;
+      padding: var(--spacing-lg);
+      background-color: var(--white);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .team-member-avatar {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-green), var(--light-accent));
+      margin: 0 auto var(--spacing-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .timeline {
+      position: relative;
+      padding: var(--spacing-xl) 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 4px;
+      height: 100%;
+      background: var(--light-accent);
+    }
+
+    .timeline-item {
+      margin-bottom: var(--spacing-xl);
+      position: relative;
+    }
+
+    .timeline-item:nth-child(odd) {
+      padding-right: 52%;
+      text-align: right;
+    }
+
+    .timeline-item:nth-child(even) {
+      padding-left: 52%;
+    }
+
+    .timeline-dot {
+      position: absolute;
+      left: 50%;
+      top: 0;
+      width: 20px;
+      height: 20px;
+      background: var(--primary-green);
+      border: 4px solid var(--white);
+      border-radius: 50%;
+      transform: translateX(-50%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .timeline-content {
+      background-color: var(--neutral-light);
+      padding: var(--spacing-md);
+      border-radius: var(--border-radius);
+    }
+
+    @media (max-width: 767px) {
+      .timeline::before {
+        left: 0;
+      }
+
+      .timeline-item {
+        padding-left: 50px !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+      }
+
+      .timeline-item:nth-child(odd),
+      .timeline-item:nth-child(even) {
+        padding-left: 50px;
+        padding-right: 0;
+        text-align: left;
+      }
+
+      .timeline-dot {
+        left: 0;
+        transform: translateX(-50%);
+      }
+    }
+
+    .stats-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--spacing-lg);
+      margin: var(--spacing-2xl) 0;
+    }
+
+    .stat-box {
+      text-align: center;
+      padding: var(--spacing-lg);
+      background-color: var(--neutral-light);
+      border-radius: var(--border-radius);
+      border-top: 4px solid var(--accent-green);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--primary-green);
+    }
+
+    .stat-label {
+      font-size: var(--font-size-sm);
+      color: var(--text-dark);
+      margin-top: var(--spacing-sm);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <span data-i18n="header.welcome">Welcome to Vietnamese Mountain Tour</span>
+        <div class="language-switcher">
+          <a href="#" data-lang="en" class="active">English</a> |
+          <a href="#" data-lang="vi">Tiếng Việt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md) var(--spacing-sm);">
+      <div class="logo">
+        <div class="logo-icon">🏔️</div>
+        <span>VMT</span>
+      </div>
+
+      <nav>
+        <a href="/pages/index.html" data-i18n="nav.home">Home</a>
+        <a href="/pages/tours.html" data-i18n="nav.tours">Tours</a>
+        <a href="/pages/about.html" class="active" data-i18n="nav.about">About</a>
+        <a href="/pages/contact.html" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </header>
+
+  <!-- Alert Container -->
+  <div id="alert-container" style="position: fixed; top: 100px; right: 20px; width: 300px; z-index: 1000;"></div>
+
+  <!-- Page Header -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white;">
+    <div class="container">
+      <h1 data-i18n="about.title">About Vietnamese Mountain Tour</h1>
+      <p data-i18n="about.subtitle">Bringing authentic mountain experiences to adventurers worldwide</p>
+    </div>
+  </section>
+
+  <!-- Mission & Vision -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="about.mission">Our Mission & Vision</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="mission-card">
+            <div class="mission-icon">🎯</div>
+            <h3 data-i18n="about.mission">Mission</h3>
+            <p data-i18n="about.missionText">To provide authentic, unforgettable mountain experiences that connect travelers with Vietnam's stunning landscapes and rich cultures.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="mission-card">
+            <div class="mission-icon">🌟</div>
+            <h3 data-i18n="about.vision">Vision</h3>
+            <p data-i18n="about.visionText">To be the leading provider of sustainable and responsible mountain tourism in Vietnam, celebrated for quality and integrity.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-4">
+          <div class="mission-card">
+            <div class="mission-icon">💚</div>
+            <h3 data-i18n="about.values">Values</h3>
+            <p data-i18n="about.valuesText">Authenticity, sustainability, respect for local communities, safety, and excellence in every aspect of our service.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Our Story -->
+  <section class="section" style="background-color: var(--neutral-light);">
+    <div class="container">
+      <h2 data-i18n="about.story">Our Story</h2>
+      <p data-i18n="about.storyP1">Vietnamese Mountain Tour was founded in 2015 by a group of passionate mountaineers and travel enthusiasts who fell in love with Vietnam's stunning mountain regions. What started as a small group of guides sharing their passion has grown into a thriving tourism company serving thousands of adventurers from around the world.</p>
+      
+      <p data-i18n="about.storyP2">Our founders believed that tourism should benefit local communities and preserve the environment. This philosophy remains at the heart of everything we do. We work closely with local villages, employ local guides, and support sustainable practices in all our operations.</p>
+      
+      <p data-i18n="about.storyP3">Over the years, we've expanded our offerings to include tours in Sapa, Ha Giang, Fansipan, and the Mekong Delta. Each tour is carefully crafted to provide the perfect balance of adventure, cultural immersion, and comfort.</p>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section">
+    <div class="container">
+      <div class="stats-container">
+        <div class="stat-box">
+          <div class="stat-number">5000+</div>
+          <div class="stat-label">Happy Travelers</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">15+</div>
+          <div class="stat-label">Unique Tours</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">50+</div>
+          <div class="stat-label">Expert Guides</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">9/10</div>
+          <div class="stat-label">Average Rating</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section" style="background-color: var(--neutral-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="about.timeline">Our Journey</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>2015 - The Beginning</h4>
+            <p>Founded Vietnamese Mountain Tour with a mission to share Vietnam's mountain beauty with the world.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>2017 - Expansion</h4>
+            <p>Expanded operations to Ha Giang and Fansipan regions, doubling our tour offerings.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>2019 - Milestones</h4>
+            <p>Reached 2,000 satisfied customers and received recognition for sustainable tourism practices.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>2021 - Community Impact</h4>
+            <p>Launched initiatives to support local communities and environmental conservation projects.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>2023 - Digital Innovation</h4>
+            <p>Launched new online platform and expanded international marketing efforts.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <h4>2026 - Present</h4>
+            <p>Serving thousands of travelers annually with our commitment to excellence and sustainability.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="about.team">Our Team</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="team-member">
+            <div class="team-member-avatar">👨‍💼</div>
+            <h4>Nguyen Duc Ha</h4>
+            <p style="color: var(--accent-green); margin-bottom: var(--spacing-md);">Founder & CEO</p>
+            <p>Mountain guide with 20+ years of experience exploring Vietnam's peaks.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="team-member">
+            <div class="team-member-avatar">👩‍💼</div>
+            <h4>Tran Thu Trang</h4>
+            <p style="color: var(--accent-green); margin-bottom: var(--spacing-md);">Operations Director</p>
+            <p>Expert in logistics and customer experience with a passion for excellence.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="team-member">
+            <div class="team-member-avatar">👨‍🏫</div>
+            <h4>Pham Thanh Son</h4>
+            <p style="color: var(--accent-green); margin-bottom: var(--spacing-md);">Head Guide</p>
+            <p>Certified mountaineer and cultural ambassador with extensive local knowledge.</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="team-member">
+            <div class="team-member-avatar">👩‍💻</div>
+            <h4>Le Minh Hoa</h4>
+            <p style="color: var(--accent-green); margin-bottom: var(--spacing-md);">Marketing Manager</p>
+            <p>Passionate about connecting travelers with unforgettable experiences.</p>
+          </div>
+        </div>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--spacing-xl);">
+        <p data-i18n="about.teamDesc">Our team is composed of dedicated professionals who are passionate about mountain tourism and committed to providing the best experiences for our guests.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sustainability -->
+  <section class="section" style="background-color: var(--neutral-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="about.sustainability">Commitment to Sustainability</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h4>🌱 Environmental Protection</h4>
+              <p>We follow strict environmental protocols to minimize our impact on mountain ecosystems, including waste management and trail maintenance programs.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h4>👥 Community Support</h4>
+              <p>We employ local guides and support local businesses. A portion of our profits goes to community development projects.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h4>🎓 Cultural Respect</h4>
+              <p>We educate our guests about local cultures and ensure respectful interactions with mountain communities.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6">
+          <div class="card">
+            <div class="card-body">
+              <h4>🔒 Safety First</h4>
+              <p>We maintain the highest safety standards with regular training and equipment maintenance to protect our guests and guides.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white; text-align: center;">
+    <div class="container">
+      <h2 style="color: white; margin-bottom: var(--spacing-md);" data-i18n="cta.title">Ready to Join Our Adventures?</h2>
+      <p style="font-size: var(--font-size-lg); margin-bottom: var(--spacing-lg);" data-i18n="cta.subtitle">Explore our tours and start your mountain adventure today</p>
+      <a href="/pages/tours.html" class="btn btn-outline" style="color: white; border-color: white;" data-i18n="cta.explore">Explore Tours</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.about">About Us</h3>
+          <p data-i18n="footer.aboutText">Vietnamese Mountain Tour offers authentic experiences in Vietnam's most beautiful mountain regions.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quick">Quick Links</h3>
+          <ul>
+            <li><a href="/pages/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/tours.html" data-i18n="nav.tours">Tours</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contact">Contact Info</h3>
+          <ul>
+            <li>📧 <a href="mailto:info@vietnammountaintour.com">info@vietnammountaintour.com</a></li>
+            <li>📱 +84 (0) 123 456 789</li>
+            <li>📍 Hanoi, Vietnam</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.follow">Follow Us</h3>
+          <ul>
+            <li><a href="#" target="_blank">Facebook</a></li>
+            <li><a href="#" target="_blank">Instagram</a></li>
+            <li><a href="#" target="_blank">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">&copy; 2026 Vietnamese Mountain Tour. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

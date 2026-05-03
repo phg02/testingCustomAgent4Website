@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="description" content="<%= tour.description.substring(0, 150) %>...">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <!-- Header -->
+  <%- include('partials/header', { currentPage, language, i18n }) %>
+
+  <!-- Hero Section with Tour Image -->
+  <section style="position: relative; min-height: 400px; background-image: url('<%= tour.image || 'linear-gradient(135deg, var(--primary-green), var(--accent-green))' %>'); background-size: cover; background-position: center; display: flex; align-items: center; justify-content: center; text-align: center; color: white;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.4);"></div>
+    <div style="position: relative; z-index: 1;">
+      <h1 style="font-size: 3rem; margin-bottom: var(--spacing-md);"><%= tour.name %></h1>
+      <p style="font-size: 1.3rem;">📍 <%= tour.location %></p>
+    </div>
+  </section>
+
+  <!-- Tour Content -->
+  <section class="section">
+    <div class="container">
+      <div class="row">
+        <!-- Main Content -->
+        <div class="col-12 col-lg-8" style="margin-bottom: var(--spacing-2xl);">
+          <!-- Quick Info -->
+          <div class="row" style="margin-bottom: var(--spacing-2xl);">
+            <div class="col-6 col-md-3">
+              <div class="card" style="text-align: center; border-top: 4px solid var(--primary-green);">
+                <h4>⏱️ <%= i18n['tour.duration'] || 'Duration' %></h4>
+                <p style="font-size: 1.5rem; font-weight: 600; color: var(--primary-green);">
+                  <%= tour.duration.days %>D/<%= tour.duration.nights %>N
+                </p>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card" style="text-align: center; border-top: 4px solid var(--accent-green);">
+                <h4>🏔️ <%= i18n['tour.difficulty'] || 'Difficulty' %></h4>
+                <p style="font-size: 1.2rem; font-weight: 600; color: var(--accent-green);">
+                  <%= tour.difficulty %>
+                </p>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card" style="text-align: center; border-top: 4px solid var(--light-accent);">
+                <h4>👥 <%= i18n['tour.groupSize'] || 'Max Group' %></h4>
+                <p style="font-size: 1.5rem; font-weight: 600; color: var(--light-accent);">
+                  <%= tour.groupSize %> <%= i18n['tour.people'] || 'People' %>
+                </p>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="card" style="text-align: center; border-top: 4px solid #ff9800;">
+                <h4>⭐ <%= i18n['tour.rating'] || 'Rating' %></h4>
+                <p style="font-size: 1.5rem; font-weight: 600; color: #ff9800;">
+                  <%= tour.rating %>/5
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- About Tour -->
+          <div style="margin-bottom: var(--spacing-2xl);">
+            <h2><%= i18n['tour.about'] || 'About This Tour' %></h2>
+            <p style="line-height: 1.8; color: #555;"><%= tour.description %></p>
+          </div>
+
+          <!-- Highlights -->
+          <% if (tour.highlights && tour.highlights.length > 0) { %>
+            <div style="margin-bottom: var(--spacing-2xl);">
+              <h2><%= i18n['tour.highlights'] || 'Highlights' %></h2>
+              <ul style="list-style: none; padding: 0;">
+                <% tour.highlights.forEach(highlight => { %>
+                  <li style="padding: var(--spacing-sm) 0; border-bottom: 1px solid #eee;">
+                    <span style="color: var(--primary-green); font-weight: 600;">✓</span> <%= highlight %>
+                  </li>
+                <% }); %>
+              </ul>
+            </div>
+          <% } %>
+
+          <!-- Activities -->
+          <% if (tour.activities && tour.activities.length > 0) { %>
+            <div style="margin-bottom: var(--spacing-2xl);">
+              <h2><%= i18n['tour.activities'] || 'Activities' %></h2>
+              <div class="row">
+                <% tour.activities.forEach(activity => { %>
+                  <div class="col-6 col-md-4" style="margin-bottom: var(--spacing-md);">
+                    <span class="badge" style="background: var(--light-accent); color: white; padding: var(--spacing-sm) var(--spacing-md); border-radius: var(--border-radius); display: inline-block;">
+                      <%= activity %>
+                    </span>
+                  </div>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+
+          <!-- Gallery -->
+          <% if (tour.gallery && tour.gallery.length > 0) { %>
+            <div style="margin-bottom: var(--spacing-2xl);">
+              <h2><%= i18n['tour.gallery'] || 'Photo Gallery' %></h2>
+              <div class="row">
+                <% tour.gallery.forEach(image => { %>
+                  <div class="col-6 col-md-4" style="margin-bottom: var(--spacing-md);">
+                    <img src="<%= image %>" alt="Tour gallery" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--border-radius);">
+                  </div>
+                <% }); %>
+              </div>
+            </div>
+          <% } %>
+
+          <!-- Itinerary -->
+          <div style="margin-bottom: var(--spacing-2xl);">
+            <h2><%= i18n['tour.itinerary'] || 'Daily Itinerary' %></h2>
+            <% for (let i = 1; i <= tour.duration.days; i++) { %>
+              <div style="margin-bottom: var(--spacing-lg); border-left: 4px solid var(--primary-green); padding-left: var(--spacing-md);">
+                <h4 style="color: var(--primary-green); margin-bottom: var(--spacing-sm);">
+                  Day <%= i %>
+                </h4>
+                <p>
+                  <strong>Highlights:</strong> Experience the stunning mountain landscapes, local culture, and adventure activities.
+                </p>
+                <p style="margin-bottom: 0;">
+                  <strong><%= i18n['tour.meals'] || 'Meals' %>:</strong> <%= tour.meals %>
+                </p>
+              </div>
+            <% } %>
+          </div>
+
+          <!-- What's Included/Excluded -->
+          <div class="row">
+            <div class="col-12 col-md-6">
+              <h3><%= i18n['tour.included'] || 'What\'s Included' %></h3>
+              <ul style="list-style: none; padding: 0;">
+                <% tour.includedServices.forEach(service => { %>
+                  <li style="padding: var(--spacing-sm) 0; color: green;">
+                    ✓ <%= service %>
+                  </li>
+                <% }); %>
+              </ul>
+            </div>
+            <div class="col-12 col-md-6">
+              <h3><%= i18n['tour.excluded'] || 'What\'s Excluded' %></h3>
+              <ul style="list-style: none; padding: 0;">
+                <% tour.excludedServices.forEach(service => { %>
+                  <li style="padding: var(--spacing-sm) 0; color: #d32f2f;">
+                    ✗ <%= service %>
+                  </li>
+                <% }); %>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar - Booking Card -->
+        <div class="col-12 col-lg-4">
+          <div class="card" style="position: sticky; top: 100px;">
+            <div style="text-align: center; border-bottom: 1px solid #eee; padding-bottom: var(--spacing-lg); margin-bottom: var(--spacing-lg);">
+              <p style="font-size: 0.9rem; color: #666;"><%= i18n['tour.priceFrom'] || 'Price From' %></p>
+              <p style="font-size: 2.5rem; font-weight: 700; color: var(--primary-green);">
+                $<%= tour.price %>
+              </p>
+              <p style="font-size: 0.9rem; color: #999;"><%= i18n['tour.perPerson'] || 'per person' %></p>
+            </div>
+
+            <div style="margin-bottom: var(--spacing-lg);">
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-md);">
+                <span><strong>⏱️ <%= i18n['tour.duration'] || 'Duration' %></strong></span>
+                <span><%= tour.duration.days %>D/<%= tour.duration.nights %>N</span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-md);">
+                <span><strong>🏔️ <%= i18n['tour.difficulty'] || 'Difficulty' %></strong></span>
+                <span><%= tour.difficulty %></span>
+              </div>
+              <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-md);">
+                <span><strong>🏨 <%= i18n['tour.accommodation'] || 'Accommodation' %></strong></span>
+                <span><%= tour.accommodation %></span>
+              </div>
+              <div style="display: flex; justify-content: space-between;">
+                <span><strong>👥 <%= i18n['tour.maxGroup'] || 'Max Group' %></strong></span>
+                <span><%= tour.groupSize %> <%= i18n['tour.people'] || 'People' %></span>
+              </div>
+            </div>
+
+            <div style="border-top: 1px solid #eee; padding-top: var(--spacing-lg);">
+              <a href="/contact?tour=<%= tour._id %>" class="btn btn-primary" style="width: 100%; text-align: center; text-decoration: none; display: block; margin-bottom: var(--spacing-md);">
+                <%= i18n['btn.bookNow'] || 'Book Now' %>
+              </a>
+              <a href="/contact?tour=<%= tour._id %>" class="btn btn-outline" style="width: 100%; text-align: center; text-decoration: none; display: block;">
+                <%= i18n['btn.inquiry'] || 'Make an Inquiry' %>
+              </a>
+            </div>
+
+            <% if (tour.seasonAvailable && tour.seasonAvailable.length > 0) { %>
+              <div style="margin-top: var(--spacing-lg); padding-top: var(--spacing-lg); border-top: 1px solid #eee;">
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: var(--spacing-sm);">
+                  <strong><%= i18n['tour.availableSeasons'] || 'Available Seasons' %></strong>
+                </p>
+                <% tour.seasonAvailable.forEach(season => { %>
+                  <span class="badge" style="background: var(--light-accent); color: white; margin-right: var(--spacing-sm); margin-bottom: var(--spacing-sm); display: inline-block;">
+                    <%= season %>
+                  </span>
+                <% }); %>
+              </div>
+            <% } %>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <%- include('partials/footer', { i18n }) %>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!-- Tour Card Partial - reusable component -->
+<div class="card">
+  <% if (tour.image) { %>
+    <img src="<%= tour.image %>" alt="<%= tour.name %>" style="width: 100%; height: 200px; object-fit: cover; border-radius: var(--border-radius) var(--border-radius) 0 0;">
+  <% } else { %>
+    <div style="width: 100%; height: 200px; background: linear-gradient(135deg, var(--accent-green), var(--light-accent)); border-radius: var(--border-radius) var(--border-radius) 0 0; display: flex; align-items: center; justify-content: center; color: white; font-size: 3rem;">
+      🏔️
+    </div>
+  <% } %>
+
+  <div class="card-body">
+    <h3><%= tour.name %></h3>
+    <p style="color: var(--accent-green); margin-bottom: var(--spacing-md);">📍 <%= tour.location %></p>
+    
+    <div style="display: flex; gap: var(--spacing-sm); margin-bottom: var(--spacing-md);">
+      <span class="badge" style="background-color: var(--light-accent); color: white;">
+        <%= tour.difficulty %>
+      </span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-md); margin-bottom: var(--spacing-lg);">
+      <div>
+        <p style="font-size: 0.85rem; color: #666;">Duration</p>
+        <p style="font-weight: 600; font-size: 1.1rem;"><%= tour.duration.days %>D/<%= tour.duration.nights %>N</p>
+      </div>
+      <div>
+        <p style="font-size: 0.85rem; color: #666;">Group Size</p>
+        <p style="font-weight: 600; font-size: 1.1rem;">Max <%= tour.groupSize %></p>
+      </div>
+    </div>
+
+    <div style="border-top: 1px solid #eee; padding-top: var(--spacing-md); margin-bottom: var(--spacing-md);">
+      <p style="color: var(--accent-green); font-size: 1.3rem; font-weight: 600;">$<%= tour.price %><span style="color: #666; font-size: 0.9rem;">/person</span></p>
+    </div>
+
+    <div style="display: flex; gap: var(--spacing-sm);">
+      <a href="/tour/<%= tour._id %>" class="btn btn-primary" style="flex: 1; text-align: center; text-decoration: none;">
+        <%= i18n['btn.details'] || 'View Details' %>
+      </a>
+      <a href="/contact?tour=<%= tour._id %>" class="btn btn-outline" style="flex: 1; text-align: center; text-decoration: none;">
+        <%= i18n['btn.book'] || 'Book Now' %>
+      </a>
+    </div>
+  </div>
+</div>

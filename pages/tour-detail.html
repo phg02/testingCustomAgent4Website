@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tour Details - Vietnamese Mountain Tour</title>
+  <meta name="description" content="Explore detailed information about our mountain tour including itinerary, pricing, and what's included.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+  <style>
+    .tour-hero {
+      background-size: cover;
+      background-position: center;
+      height: 400px;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+    }
+
+    .tour-hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(45, 80, 22, 0.6);
+    }
+
+    .tour-hero-content {
+      position: relative;
+      z-index: 1;
+      color: white;
+      padding: var(--spacing-lg);
+      width: 100%;
+    }
+
+    .tour-info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--spacing-md);
+      margin: var(--spacing-lg) 0;
+    }
+
+    .info-box {
+      background-color: var(--neutral-light);
+      padding: var(--spacing-md);
+      border-radius: var(--border-radius);
+      text-align: center;
+      border-left: 4px solid var(--accent-green);
+    }
+
+    .info-box h4 {
+      color: var(--primary-green);
+      margin-bottom: var(--spacing-sm);
+    }
+
+    .info-box p {
+      margin: 0;
+      font-size: var(--font-size-lg);
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    .highlight-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .highlight-list li {
+      padding: var(--spacing-sm) 0;
+      border-bottom: 1px solid var(--neutral-light);
+      display: flex;
+      align-items: center;
+      gap: var(--spacing-sm);
+    }
+
+    .highlight-list li:before {
+      content: '✓';
+      color: var(--accent-green);
+      font-weight: 700;
+      font-size: var(--font-size-lg);
+    }
+
+    .highlight-list li:last-child {
+      border-bottom: none;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--spacing-md);
+      margin: var(--spacing-lg) 0;
+    }
+
+    .gallery-item {
+      overflow: hidden;
+      border-radius: var(--border-radius);
+      aspect-ratio: 1;
+      cursor: pointer;
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .itinerary {
+      list-style: none;
+      padding: 0;
+    }
+
+    .itinerary-item {
+      padding: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      border-left: 4px solid var(--accent-green);
+      background-color: var(--neutral-light);
+      border-radius: var(--border-radius);
+    }
+
+    .itinerary-item h4 {
+      color: var(--primary-green);
+      margin-top: 0;
+    }
+
+    .sticky-booking {
+      position: sticky;
+      top: 100px;
+    }
+
+    @media (max-width: 767px) {
+      .tour-hero {
+        height: 250px;
+      }
+
+      .sticky-booking {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <span data-i18n="header.welcome">Welcome to Vietnamese Mountain Tour</span>
+        <div class="language-switcher">
+          <a href="#" data-lang="en" class="active">English</a> |
+          <a href="#" data-lang="vi">Tiếng Việt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md) var(--spacing-sm);">
+      <div class="logo">
+        <div class="logo-icon">🏔️</div>
+        <span>VMT</span>
+      </div>
+
+      <nav>
+        <a href="/pages/index.html" data-i18n="nav.home">Home</a>
+        <a href="/pages/tours.html" class="active" data-i18n="nav.tours">Tours</a>
+        <a href="/pages/about.html" data-i18n="nav.about">About</a>
+        <a href="/pages/contact.html" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </header>
+
+  <!-- Alert Container -->
+  <div id="alert-container" style="position: fixed; top: 100px; right: 20px; width: 300px; z-index: 1000;"></div>
+
+  <!-- Tour Hero -->
+  <div class="tour-hero" id="tour-hero">
+    <div class="tour-hero-content">
+      <h1 id="tour-name">Loading...</h1>
+      <p id="tour-location" style="margin: 0;">📍 Location</p>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container" style="padding: var(--spacing-lg) var(--spacing-sm);">
+    <div class="row">
+      <!-- Main Content -->
+      <div class="col-12 col-lg-8">
+        <!-- Quick Info -->
+        <div class="tour-info-grid" id="tour-info">
+          <!-- Will be populated -->
+        </div>
+
+        <!-- Description -->
+        <section style="margin: var(--spacing-2xl) 0;">
+          <h2 data-i18n="detail.about">About This Tour</h2>
+          <p id="tour-description">Loading...</p>
+        </section>
+
+        <!-- Highlights -->
+        <section style="margin: var(--spacing-2xl) 0;">
+          <h2 data-i18n="detail.highlights">Tour Highlights</h2>
+          <ul class="highlight-list" id="tour-highlights">
+            <!-- Will be populated -->
+          </ul>
+        </section>
+
+        <!-- Activities -->
+        <section style="margin: var(--spacing-2xl) 0;">
+          <h2 data-i18n="detail.activities">Activities Included</h2>
+          <div class="row" id="tour-activities">
+            <!-- Will be populated -->
+          </div>
+        </section>
+
+        <!-- Gallery -->
+        <section style="margin: var(--spacing-2xl) 0;">
+          <h2 data-i18n="detail.gallery">Photo Gallery</h2>
+          <div class="gallery" id="tour-gallery">
+            <!-- Will be populated -->
+          </div>
+        </section>
+
+        <!-- Itinerary -->
+        <section style="margin: var(--spacing-2xl) 0;">
+          <h2 data-i18n="detail.itinerary">Daily Itinerary</h2>
+          <div id="tour-itinerary">
+            <!-- Will be populated -->
+          </div>
+        </section>
+
+        <!-- What's Included -->
+        <section style="margin: var(--spacing-2xl) 0;">
+          <h2 data-i18n="detail.included">What's Included</h2>
+          <div class="row">
+            <div class="col-12 col-md-6">
+              <h4 style="color: var(--accent-green); margin-top: 0;" data-i18n="detail.includes">Includes</h4>
+              <ul class="highlight-list" id="included-services">
+                <!-- Will be populated -->
+              </ul>
+            </div>
+            <div class="col-12 col-md-6">
+              <h4 style="color: var(--error); margin-top: 0;" data-i18n="detail.excludes">Excludes</h4>
+              <ul class="highlight-list" id="excluded-services">
+                <!-- Will be populated -->
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar - Booking Card -->
+      <div class="col-12 col-lg-4">
+        <div class="sticky-booking">
+          <div class="card">
+            <div class="card-header" style="background: linear-gradient(135deg, var(--accent-green), var(--light-accent));">
+              <h3 style="margin: 0; color: white;">Book This Tour</h3>
+            </div>
+            <div class="card-body">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-md); padding-bottom: var(--spacing-md); border-bottom: 1px solid var(--neutral-light);">
+                <span data-i18n="detail.price">Price per person:</span>
+                <span style="font-size: var(--font-size-xl); font-weight: 700; color: var(--accent-green);">$<span id="tour-price">0</span></span>
+              </div>
+
+              <div class="tour-info-grid" style="margin-bottom: var(--spacing-md);">
+                <div style="background: white; padding: var(--spacing-sm); border-radius: var(--border-radius); text-align: center; border: 1px solid var(--neutral-light);">
+                  <p style="margin: 0; font-size: var(--font-size-sm); color: var(--text-dark);" data-i18n="detail.duration">Duration</p>
+                  <p style="margin: var(--spacing-xs) 0 0; font-weight: 600; color: var(--primary-green);"><span id="tour-days">0</span> days</p>
+                </div>
+                <div style="background: white; padding: var(--spacing-sm); border-radius: var(--border-radius); text-align: center; border: 1px solid var(--neutral-light);">
+                  <p style="margin: 0; font-size: var(--font-size-sm); color: var(--text-dark);" data-i18n="detail.difficulty">Difficulty</p>
+                  <p style="margin: var(--spacing-xs) 0 0; font-weight: 600; color: var(--primary-green);" id="tour-difficulty">-</p>
+                </div>
+              </div>
+
+              <div style="background: var(--neutral-light); padding: var(--spacing-md); border-radius: var(--border-radius); margin-bottom: var(--spacing-md);">
+                <h4 data-i18n="detail.groupSize" style="margin-top: 0;">Group Size</h4>
+                <p style="margin: 0;"><span id="tour-group-min">0</span> - <span id="tour-group-max">0</span> people</p>
+              </div>
+
+              <div style="background: var(--neutral-light); padding: var(--spacing-md); border-radius: var(--border-radius); margin-bottom: var(--spacing-md);">
+                <h4 data-i18n="detail.accommodation" style="margin-top: 0;">Accommodation</h4>
+                <p style="margin: 0;" id="tour-accommodation">-</p>
+              </div>
+
+              <button id="book-button" class="btn btn-primary" style="width: 100%; margin-bottom: var(--spacing-sm);" data-i18n="detail.bookNow">Book Now</button>
+              <button id="contact-button" class="btn btn-outline" style="width: 100%;" data-i18n="detail.inquire">Make an Inquiry</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.about">About Us</h3>
+          <p data-i18n="footer.aboutText">Vietnamese Mountain Tour offers authentic experiences in Vietnam's most beautiful mountain regions.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quick">Quick Links</h3>
+          <ul>
+            <li><a href="/pages/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/tours.html" data-i18n="nav.tours">Tours</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contact">Contact Info</h3>
+          <ul>
+            <li>📧 <a href="mailto:info@vietnammountaintour.com">info@vietnammountaintour.com</a></li>
+            <li>📱 +84 (0) 123 456 789</li>
+            <li>📍 Hanoi, Vietnam</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.follow">Follow Us</h3>
+          <ul>
+            <li><a href="#" target="_blank">Facebook</a></li>
+            <li><a href="#" target="_blank">Instagram</a></li>
+            <li><a href="#" target="_blank">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">&copy; 2026 Vietnamese Mountain Tour. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    async function loadTourDetail() {
+      const tourId = app.getURLParameter('id');
+      if (!tourId) {
+        app.showAlert('Tour not found', 'error');
+        return;
+      }
+
+      const tour = await app.getTourDetail(tourId);
+      if (!tour) {
+        app.showAlert('Error loading tour', 'error');
+        return;
+      }
+
+      // Set page title
+      document.title = `${tour.name} - Vietnamese Mountain Tour`;
+
+      // Set hero
+      document.getElementById('tour-hero').style.backgroundImage = `linear-gradient(rgba(45, 80, 22, 0.6), rgba(45, 80, 22, 0.6)), url('${tour.image?.url || '/static/images/tour-default.jpg'}')`;
+      document.getElementById('tour-name').textContent = tour.name;
+      document.getElementById('tour-location').textContent = `📍 ${tour.location}`;
+
+      // Set basic info
+      document.getElementById('tour-description').textContent = tour.description;
+      document.getElementById('tour-price').textContent = tour.price;
+      document.getElementById('tour-days').textContent = tour.duration.days;
+      document.getElementById('tour-difficulty').textContent = tour.difficulty;
+      document.getElementById('tour-group-min').textContent = tour.groupSize.min;
+      document.getElementById('tour-group-max').textContent = tour.groupSize.max;
+      document.getElementById('tour-accommodation').textContent = tour.accommodation;
+
+      // Set quick info
+      document.getElementById('tour-info').innerHTML = `
+        <div class="info-box">
+          <h4>Duration</h4>
+          <p>${tour.duration.days} Days</p>
+        </div>
+        <div class="info-box">
+          <h4>Difficulty</h4>
+          <p>${tour.difficulty}</p>
+        </div>
+        <div class="info-box">
+          <h4>Price</h4>
+          <p>$${tour.price}</p>
+        </div>
+        <div class="info-box">
+          <h4>Group Size</h4>
+          <p>${tour.groupSize.min}-${tour.groupSize.max}</p>
+        </div>
+      `;
+
+      // Set highlights
+      document.getElementById('tour-highlights').innerHTML = tour.highlights.map(h => `<li>${h}</li>`).join('');
+
+      // Set activities
+      document.getElementById('tour-activities').innerHTML = tour.activities.map(a => `
+        <div class="col-12 col-md-6" style="margin-bottom: var(--spacing-md);">
+          <div style="padding: var(--spacing-md); background: var(--neutral-light); border-radius: var(--border-radius); text-align: center;">
+            <p style="margin: 0; font-weight: 600; color: var(--primary-green);">${a}</p>
+          </div>
+        </div>
+      `).join('');
+
+      // Set gallery
+      if (tour.gallery && tour.gallery.length > 0) {
+        document.getElementById('tour-gallery').innerHTML = tour.gallery.map(img => `
+          <div class="gallery-item">
+            <img src="${img.url}" alt="${img.alt || 'Tour image'}" loading="lazy">
+          </div>
+        `).join('');
+      }
+
+      // Set itinerary (demo)
+      const itineraryHTML = `
+        <div class="itinerary-item">
+          <h4>Day 1: Arrival & Village Exploration</h4>
+          <p>Arrive and meet your guide. Explore local villages, meet with ethnic minorities, and learn about their lifestyle.</p>
+        </div>
+        <div class="itinerary-item">
+          <h4>Day 2: Mountain Trekking</h4>
+          <p>Trek through mountain trails, visit scenic viewpoints, and experience the natural beauty of the region.</p>
+        </div>
+        <div class="itinerary-item">
+          <h4>Day 3: Cultural Experience & Departure</h4>
+          <p>Experience local cuisine, visit traditional markets, and depart with unforgettable memories.</p>
+        </div>
+      `;
+      document.getElementById('tour-itinerary').innerHTML = itineraryHTML;
+
+      // Set included/excluded services
+      document.getElementById('included-services').innerHTML = (tour.includedServices || ['Accommodation', 'Meals', 'Transportation', 'Professional Guide']).map(s => `<li>${s}</li>`).join('');
+      document.getElementById('excluded-services').innerHTML = (tour.excludedServices || ['International Flights', 'Travel Insurance', 'Personal Expenses']).map(s => `<li>${s}</li>`).join('');
+
+      // Setup buttons
+      document.getElementById('book-button').onclick = () => {
+        window.location.href = `/pages/contact.html?tour=${tourId}`;
+      };
+      document.getElementById('contact-button').onclick = () => {
+        window.location.href = `/pages/contact.html?tour=${tourId}`;
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', loadTourDetail);
+  </script>
+</body>
+</html>

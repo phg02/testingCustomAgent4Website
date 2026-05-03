@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vietnamese Mountain Tour - Explore Vietnam's Hidden Gems</title>
+  <meta name="description" content="Discover Vietnam's most spectacular mountain tours. Experience stunning landscapes, local culture, and unforgettable adventures.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <span data-i18n="header.welcome">Welcome to Vietnamese Mountain Tour</span>
+        <div class="language-switcher">
+          <a href="#" data-lang="en" class="active">English</a> |
+          <a href="#" data-lang="vi">Tiếng Việt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md) var(--spacing-sm);">
+      <div class="logo">
+        <div class="logo-icon">🏔️</div>
+        <span>VMT</span>
+      </div>
+
+      <nav>
+        <a href="/pages/index.html" class="active" data-i18n="nav.home">Home</a>
+        <a href="/pages/tours.html" data-i18n="nav.tours">Tours</a>
+        <a href="/pages/about.html" data-i18n="nav.about">About</a>
+        <a href="/pages/contact.html" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </header>
+
+  <!-- Alert Container -->
+  <div id="alert-container" style="position: fixed; top: 100px; right: 20px; width: 300px; z-index: 1000;"></div>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 data-i18n="hero.title">Explore Vietnam's Mountains</h1>
+      <p data-i18n="hero.subtitle">Discover stunning landscapes and authentic cultural experiences</p>
+      <a href="/pages/tours.html" class="btn btn-primary btn-lg" data-i18n="hero.cta">Browse Tours</a>
+    </div>
+  </section>
+
+  <!-- Featured Tours Section -->
+  <section class="section" style="background-color: var(--neutral-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="featured.title">Featured Tours</h2>
+      </div>
+
+      <div class="row" id="featured-tours">
+        <!-- Tours will be loaded here -->
+        <div class="col-12 text-center">
+          <div class="loading" style="margin: 2rem auto;"></div>
+        </div>
+      </div>
+
+      <div class="text-center" style="margin-top: var(--spacing-lg);">
+        <a href="/pages/tours.html" class="btn btn-secondary btn-lg" data-i18n="featured.viewAll">View All Tours</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="why.title">Why Choose Us</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card text-center">
+            <div class="card-body">
+              <div style="font-size: 2.5rem; margin-bottom: var(--spacing-md);">🏆</div>
+              <h3 data-i18n="why.expert">Expert Guides</h3>
+              <p data-i18n="why.expertDesc">Our experienced local guides ensure memorable experiences</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card text-center">
+            <div class="card-body">
+              <div style="font-size: 2.5rem; margin-bottom: var(--spacing-md);">🌍</div>
+              <h3 data-i18n="why.authentic">Authentic</h3>
+              <p data-i18n="why.authenticDesc">Experience genuine Vietnamese culture and traditions</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card text-center">
+            <div class="card-body">
+              <div style="font-size: 2.5rem; margin-bottom: var(--spacing-md);">💰</div>
+              <h3 data-i18n="why.affordable">Affordable</h3>
+              <p data-i18n="why.affordableDesc">Quality tours at competitive prices</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card text-center">
+            <div class="card-body">
+              <div style="font-size: 2.5rem; margin-bottom: var(--spacing-md);">✅</div>
+              <h3 data-i18n="why.safe">Safe & Secure</h3>
+              <p data-i18n="why.safeDesc">Your safety and comfort are our top priorities</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works Section -->
+  <section class="section" style="background-color: var(--neutral-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="how.title">How It Works</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-3">
+          <div style="text-align: center; padding: var(--spacing-lg);">
+            <div style="width: 50px; height: 50px; background-color: var(--primary-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto var(--spacing-md);">1</div>
+            <h4 data-i18n="how.step1">Choose Your Tour</h4>
+            <p data-i18n="how.step1Desc">Browse our collection of amazing mountain tours</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <div style="text-align: center; padding: var(--spacing-lg);">
+            <div style="width: 50px; height: 50px; background-color: var(--primary-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto var(--spacing-md);">2</div>
+            <h4 data-i18n="how.step2">Contact Us</h4>
+            <p data-i18n="how.step2Desc">Get in touch with our team for details and availability</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <div style="text-align: center; padding: var(--spacing-lg);">
+            <div style="width: 50px; height: 50px; background-color: var(--primary-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto var(--spacing-md);">3</div>
+            <h4 data-i18n="how.step3">Book & Confirm</h4>
+            <p data-i18n="how.step3Desc">Finalize your booking and receive confirmation</p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-3">
+          <div style="text-align: center; padding: var(--spacing-lg);">
+            <div style="width: 50px; height: 50px; background-color: var(--primary-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto var(--spacing-md);">4</div>
+            <h4 data-i18n="how.step4">Enjoy the Adventure</h4>
+            <p data-i18n="how.step4Desc">Experience an unforgettable mountain adventure</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white; text-align: center;">
+    <div class="container">
+      <h2 style="color: white; margin-bottom: var(--spacing-md);" data-i18n="cta.title">Ready for Your Mountain Adventure?</h2>
+      <p style="font-size: var(--font-size-lg); margin-bottom: var(--spacing-lg);" data-i18n="cta.subtitle">Contact us today to start planning your unforgettable experience</p>
+      <a href="/pages/contact.html" class="btn btn-outline" style="color: white; border-color: white;" data-i18n="cta.button">Get In Touch</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.about">About Us</h3>
+          <p data-i18n="footer.aboutText">Vietnamese Mountain Tour offers authentic experiences in Vietnam's most beautiful mountain regions.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quick">Quick Links</h3>
+          <ul>
+            <li><a href="/pages/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/tours.html" data-i18n="nav.tours">Tours</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contact">Contact Info</h3>
+          <ul>
+            <li>📧 <a href="mailto:info@vietnammountaintour.com">info@vietnammountaintour.com</a></li>
+            <li>📱 +84 (0) 123 456 789</li>
+            <li>📍 Hanoi, Vietnam</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.follow">Follow Us</h3>
+          <ul>
+            <li><a href="#" target="_blank">Facebook</a></li>
+            <li><a href="#" target="_blank">Instagram</a></li>
+            <li><a href="#" target="_blank">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">&copy; 2026 Vietnamese Mountain Tour. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Load featured tours on page load
+    async function loadFeaturedTours() {
+      const data = await app.app.fetchFromAPI('/tours?limit=3');
+      if (data && data.success) {
+        const container = document.getElementById('featured-tours');
+        container.innerHTML = data.data.tours.map(tour => `
+          <div class="col-12 col-md-6 col-lg-4">
+            <div class="card">
+              <div class="card-header" style="background: linear-gradient(rgba(45, 80, 22, 0.7), rgba(45, 80, 22, 0.7)), url('${tour.image?.url || '/static/images/tour-default.jpg'}'); background-size: cover; height: 200px; display: flex; flex-direction: column; justify-content: flex-end;">
+                <h3 style="margin: 0; color: white; text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">${tour.name}</h3>
+              </div>
+              <div class="card-body">
+                <p class="text-muted">${tour.shortDescription}</p>
+                <div style="display: flex; justify-content: space-between; margin: var(--spacing-md) 0;">
+                  <span class="badge badge-green">${tour.difficulty}</span>
+                  <span class="text-success" style="font-weight: 600;">$${tour.price}</span>
+                </div>
+              </div>
+              <div class="card-footer">
+                <a href="/pages/tour-detail.html?id=${tour._id}" class="btn btn-primary btn-sm">View Details</a>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadFeaturedTours);
+  </script>
+</body>
+</html>

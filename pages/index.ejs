@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="<%= language || 'en' %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %></title>
+  <meta name="description" content="Explore Vietnam's most beautiful mountains with Vietnamese Mountain Tour. Adventure awaits!">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+</head>
+<body>
+  <!-- Header -->
+  <%- include('partials/header', { currentPage, language, i18n }) %>
+
+  <!-- Hero Section -->
+  <section class="hero" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white; position: relative; min-height: 500px; display: flex; align-items: center; justify-content: center; text-align: center;">
+    <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.3);"></div>
+    <div style="position: relative; z-index: 1;">
+      <h1 style="font-size: 3.5rem; margin-bottom: var(--spacing-md);">
+        <%= i18n['hero.title'] || 'Explore Vietnam\'s Mountains' %>
+      </h1>
+      <p style="font-size: 1.3rem; margin-bottom: var(--spacing-lg);">
+        <%= i18n['hero.subtitle'] || 'Unforgettable adventures await in the heart of Southeast Asia' %>
+      </p>
+      <a href="/tours" class="btn btn-outline" style="background: white; color: var(--primary-green); border: none; padding: 15px 40px; font-size: 1.1rem;">
+        <%= i18n['btn.explore'] || 'Explore Tours' %>
+      </a>
+    </div>
+  </section>
+
+  <!-- Featured Tours -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2><%= i18n['home.featured'] || 'Featured Tours' %></h2>
+        <p><%= i18n['home.featuredDesc'] || 'Discover our most popular mountain experiences' %></p>
+      </div>
+
+      <div class="row">
+        <% featuredTours.forEach(tour => { %>
+          <div class="col-12 col-md-6 col-lg-4">
+            <%- include('partials/tour-card', { tour, i18n }) %>
+          </div>
+        <% }); %>
+      </div>
+
+      <div style="text-align: center; margin-top: var(--spacing-xl);">
+        <a href="/tours" class="btn btn-primary">
+          <%= i18n['btn.viewAll'] || 'View All Tours' %>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="section" style="background-color: var(--neutral-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2><%= i18n['home.why'] || 'Why Choose Us?' %></h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">🏆</div>
+            <h4><%= i18n['home.expert'] || 'Expert Guides' %></h4>
+            <p><%= i18n['home.expertDesc'] || 'Experienced and certified mountain guides ensuring your safety' %></p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">🌍</div>
+            <h4><%= i18n['home.authentic'] || 'Authentic Experience' %></h4>
+            <p><%= i18n['home.authenticDesc'] || 'Immerse yourself in local culture and nature' %></p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">💰</div>
+            <h4><%= i18n['home.affordable'] || 'Affordable Prices' %></h4>
+            <p><%= i18n['home.affordableDesc'] || 'Premium experiences at competitive prices' %></p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card" style="text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: var(--spacing-md);">✅</div>
+            <h4><%= i18n['home.safe'] || 'Safe & Secure' %></h4>
+            <p><%= i18n['home.safeDesc'] || 'Your safety is our top priority' %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2><%= i18n['home.how'] || 'How It Works' %></h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card" style="text-align: center;">
+            <div style="width: 60px; height: 60px; background: var(--primary-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md); font-size: 1.5rem; font-weight: 700;">1</div>
+            <h4><%= i18n['home.browse'] || 'Browse Tours' %></h4>
+            <p><%= i18n['home.browseDesc'] || 'Explore our collection of mountain tours' %></p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card" style="text-align: center;">
+            <div style="width: 60px; height: 60px; background: var(--primary-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md); font-size: 1.5rem; font-weight: 700;">2</div>
+            <h4><%= i18n['home.select'] || 'Select Tour' %></h4>
+            <p><%= i18n['home.selectDesc'] || 'Choose your preferred tour and dates' %></p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card" style="text-align: center;">
+            <div style="width: 60px; height: 60px; background: var(--primary-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md); font-size: 1.5rem; font-weight: 700;">3</div>
+            <h4><%= i18n['home.book'] || 'Make Booking' %></h4>
+            <p><%= i18n['home.bookDesc'] || 'Complete your reservation and payment' %></p>
+          </div>
+        </div>
+
+        <div class="col-12 col-md-6 col-lg-3">
+          <div class="card" style="text-align: center;">
+            <div style="width: 60px; height: 60px; background: var(--primary-green); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--spacing-md); font-size: 1.5rem; font-weight: 700;">4</div>
+            <h4><%= i18n['home.enjoy'] || 'Enjoy Adventure' %></h4>
+            <p><%= i18n['home.enjoyDesc'] || 'Experience unforgettable mountain adventures' %></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white; text-align: center;">
+    <div class="container">
+      <h2 style="color: white; margin-bottom: var(--spacing-md);">
+        <%= i18n['cta.ready'] || 'Ready to Join Our Adventures?' %>
+      </h2>
+      <p style="font-size: var(--font-size-lg); margin-bottom: var(--spacing-lg);">
+        <%= i18n['cta.subtitle'] || 'Start your mountain adventure today' %>
+      </p>
+      <a href="/contact" class="btn btn-outline" style="color: white; border-color: white;">
+        <%= i18n['cta.contact'] || 'Contact Us' %>
+      </a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <%- include('partials/footer', { i18n }) %>
+</body>
+</html>

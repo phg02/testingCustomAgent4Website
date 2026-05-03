@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Tours - Vietnamese Mountain Tour</title>
+  <meta name="description" content="Explore our collection of mountain tours in Vietnam. Choose from various difficulty levels and locations.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+  <style>
+    .filters {
+      background-color: var(--neutral-light);
+      padding: var(--spacing-lg);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .filter-group {
+      margin-bottom: var(--spacing-md);
+    }
+
+    .filter-group label {
+      display: block;
+      margin-bottom: var(--spacing-sm);
+      font-weight: 600;
+      color: var(--primary-green);
+    }
+
+    .filter-group select {
+      width: 100%;
+      padding: var(--spacing-sm);
+      border: 1px solid #ddd;
+      border-radius: var(--border-radius);
+    }
+
+    .pagination {
+      display: flex;
+      justify-content: center;
+      gap: var(--spacing-sm);
+      margin-top: var(--spacing-xl);
+      flex-wrap: wrap;
+    }
+
+    .pagination a,
+    .pagination span {
+      display: inline-block;
+    }
+
+    .tour-card {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tour-card .card-body {
+      flex-grow: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <span data-i18n="header.welcome">Welcome to Vietnamese Mountain Tour</span>
+        <div class="language-switcher">
+          <a href="#" data-lang="en" class="active">English</a> |
+          <a href="#" data-lang="vi">Tiếng Việt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md) var(--spacing-sm);">
+      <div class="logo">
+        <div class="logo-icon">🏔️</div>
+        <span>VMT</span>
+      </div>
+
+      <nav>
+        <a href="/pages/index.html" data-i18n="nav.home">Home</a>
+        <a href="/pages/tours.html" class="active" data-i18n="nav.tours">Tours</a>
+        <a href="/pages/about.html" data-i18n="nav.about">About</a>
+        <a href="/pages/contact.html" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </header>
+
+  <!-- Alert Container -->
+  <div id="alert-container" style="position: fixed; top: 100px; right: 20px; width: 300px; z-index: 1000;"></div>
+
+  <!-- Page Header -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white;">
+    <div class="container">
+      <h1 data-i18n="tours.title">Our Mountain Tours</h1>
+      <p data-i18n="tours.subtitle">Discover the beauty of Vietnam's mountains</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container" style="padding: var(--spacing-lg) var(--spacing-sm);">
+    <div class="row">
+      <!-- Sidebar Filters (Tablet & Desktop) -->
+      <div class="col-12 col-lg-3" style="display: none;" id="sidebar">
+        <div class="filters">
+          <h3 data-i18n="filters.title">Filters</h3>
+          <form id="filter-form">
+            <div class="filter-group">
+              <label for="difficulty" data-i18n="filters.difficulty">Difficulty</label>
+              <select id="difficulty" name="difficulty">
+                <option value="">All Levels</option>
+                <option value="Easy">Easy</option>
+                <option value="Moderate">Moderate</option>
+                <option value="Challenging">Challenging</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="location" data-i18n="filters.location">Location</label>
+              <select id="location" name="location">
+                <option value="">All Locations</option>
+                <option value="Sapa">Sapa</option>
+                <option value="Ha Giang">Ha Giang</option>
+                <option value="Fansipan">Fansipan</option>
+                <option value="Mekong">Mekong Delta</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="minPrice" data-i18n="filters.priceMin">Min Price ($)</label>
+              <input type="number" id="minPrice" name="minPrice" placeholder="0" min="0">
+            </div>
+
+            <div class="filter-group">
+              <label for="maxPrice" data-i18n="filters.priceMax">Max Price ($)</label>
+              <input type="number" id="maxPrice" name="maxPrice" placeholder="5000" min="0">
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="filters.apply">Apply Filters</button>
+            <button type="reset" class="btn btn-outline" style="width: 100%; margin-top: var(--spacing-sm);" data-i18n="filters.clear">Clear</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Mobile Filters Toggle -->
+      <div class="col-12" style="display: block; margin-bottom: var(--spacing-lg);">
+        <button id="toggle-filters" class="btn btn-secondary" style="width: 100%;" data-i18n="filters.show">Show Filters</button>
+      </div>
+
+      <!-- Tours Grid -->
+      <div class="col-12 col-lg-9">
+        <div class="row" id="tours-grid">
+          <!-- Tours will be loaded here -->
+          <div class="col-12 text-center">
+            <div class="loading" style="margin: 2rem auto;"></div>
+          </div>
+        </div>
+
+        <!-- Pagination -->
+        <div id="pagination" style="margin-top: var(--spacing-xl);"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.about">About Us</h3>
+          <p data-i18n="footer.aboutText">Vietnamese Mountain Tour offers authentic experiences in Vietnam's most beautiful mountain regions.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quick">Quick Links</h3>
+          <ul>
+            <li><a href="/pages/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/tours.html" data-i18n="nav.tours">Tours</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contact">Contact Info</h3>
+          <ul>
+            <li>📧 <a href="mailto:info@vietnammountaintour.com">info@vietnammountaintour.com</a></li>
+            <li>📱 +84 (0) 123 456 789</li>
+            <li>📍 Hanoi, Vietnam</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.follow">Follow Us</h3>
+          <ul>
+            <li><a href="#" target="_blank">Facebook</a></li>
+            <li><a href="#" target="_blank">Instagram</a></li>
+            <li><a href="#" target="_blank">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">&copy; 2026 Vietnamese Mountain Tour. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Show/hide filters on mobile
+    document.getElementById('toggle-filters').addEventListener('click', () => {
+      const sidebar = document.getElementById('sidebar');
+      sidebar.style.display = sidebar.style.display === 'none' ? 'block' : 'none';
+    });
+
+    // Show sidebar on desktop
+    function updateSidebarDisplay() {
+      const sidebar = document.getElementById('sidebar');
+      if (window.innerWidth >= 1024) {
+        sidebar.style.display = 'block';
+      } else {
+        sidebar.style.display = 'none';
+      }
+    }
+
+    window.addEventListener('resize', updateSidebarDisplay);
+    updateSidebarDisplay();
+
+    // Load tours on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      app.loadTours();
+    });
+  </script>
+</body>
+</html>

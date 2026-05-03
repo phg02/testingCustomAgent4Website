@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us - Vietnamese Mountain Tour</title>
+  <meta name="description" content="Get in touch with Vietnamese Mountain Tour to book your adventure or ask any questions.">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <link rel="stylesheet" href="/static/css/responsive.css">
+  <style>
+    .contact-info {
+      background-color: var(--neutral-light);
+      padding: var(--spacing-lg);
+      border-radius: var(--border-radius);
+      margin-bottom: var(--spacing-lg);
+    }
+
+    .contact-info-item {
+      display: flex;
+      gap: var(--spacing-md);
+      margin-bottom: var(--spacing-md);
+      align-items: flex-start;
+    }
+
+    .contact-info-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-info-icon {
+      font-size: 1.5rem;
+      width: 30px;
+      text-align: center;
+      color: var(--primary-green);
+    }
+
+    .contact-form {
+      background-color: var(--white);
+      padding: var(--spacing-lg);
+      border-radius: var(--border-radius);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: var(--spacing-md);
+    }
+
+    .form-row.full {
+      grid-template-columns: 1fr;
+    }
+
+    .map-container {
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      margin: var(--spacing-lg) 0;
+      height: 300px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="container">
+        <span data-i18n="header.welcome">Welcome to Vietnamese Mountain Tour</span>
+        <div class="language-switcher">
+          <a href="#" data-lang="en" class="active">English</a> |
+          <a href="#" data-lang="vi">Tiếng Việt</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="container" style="display: flex; justify-content: space-between; align-items: center; padding: var(--spacing-md) var(--spacing-sm);">
+      <div class="logo">
+        <div class="logo-icon">🏔️</div>
+        <span>VMT</span>
+      </div>
+
+      <nav>
+        <a href="/pages/index.html" data-i18n="nav.home">Home</a>
+        <a href="/pages/tours.html" data-i18n="nav.tours">Tours</a>
+        <a href="/pages/about.html" data-i18n="nav.about">About</a>
+        <a href="/pages/contact.html" class="active" data-i18n="nav.contact">Contact</a>
+      </nav>
+
+      <button class="mobile-menu-btn">☰</button>
+    </div>
+  </header>
+
+  <!-- Alert Container -->
+  <div id="alert-container" style="position: fixed; top: 100px; right: 20px; width: 300px; z-index: 1000;"></div>
+
+  <!-- Page Header -->
+  <section class="section" style="background: linear-gradient(135deg, var(--primary-green), var(--accent-green)); color: white;">
+    <div class="container">
+      <h1 data-i18n="contact.title">Get In Touch</h1>
+      <p data-i18n="contact.subtitle">Have questions? We'd love to hear from you. Send us a message!</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <div class="container" style="padding: var(--spacing-lg) var(--spacing-sm);">
+    <div class="row">
+      <!-- Contact Information -->
+      <div class="col-12 col-lg-4">
+        <div class="contact-info">
+          <h3 data-i18n="contact.info">Contact Information</h3>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📍</div>
+            <div>
+              <h4 style="margin-top: 0;" data-i18n="contact.address">Address</h4>
+              <p style="margin-bottom: 0;">123 Mountain Street<br>Hanoi, Vietnam 100000</p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📞</div>
+            <div>
+              <h4 style="margin-top: 0;" data-i18n="contact.phone">Phone</h4>
+              <p style="margin-bottom: 0;">
+                <a href="tel:+84123456789">+84 (0) 123 456 789</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">📧</div>
+            <div>
+              <h4 style="margin-top: 0;" data-i18n="contact.email">Email</h4>
+              <p style="margin-bottom: 0;">
+                <a href="mailto:info@vietnammountaintour.com">info@vietnammountaintour.com</a>
+              </p>
+            </div>
+          </div>
+
+          <div class="contact-info-item">
+            <div class="contact-info-icon">🕐</div>
+            <div>
+              <h4 style="margin-top: 0;" data-i18n="contact.hours">Business Hours</h4>
+              <p style="margin-bottom: 0;">
+                Monday - Friday: 8:00 AM - 6:00 PM<br>
+                Saturday: 9:00 AM - 4:00 PM<br>
+                Sunday: Closed
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Map -->
+        <div class="map-container">
+          <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3724.8383999999997!2d105.84!3d21.03!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3135ab9bd9861ca1:0x0!2sHanoi%2C%20Vietnam!5e0!3m2!1sen!2s!4v1234567890" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="col-12 col-lg-8">
+        <div class="contact-form">
+          <h3 data-i18n="contact.sendMessage">Send us a Message</h3>
+          <p data-i18n="contact.formDesc">Fill out the form below and we'll get back to you within 24 hours</p>
+
+          <form id="contact-form">
+            <!-- Name & Email Row -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name" data-i18n="form.name">Your Name *</label>
+                <input type="text" id="name" name="name" required data-i18n="form.namePlaceholder" placeholder="John Doe">
+              </div>
+
+              <div class="form-group">
+                <label for="email" data-i18n="form.email">Email Address *</label>
+                <input type="email" id="email" name="email" required data-i18n="form.emailPlaceholder" placeholder="john@example.com">
+              </div>
+            </div>
+
+            <!-- Phone & Subject Row -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="phone" data-i18n="form.phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" data-i18n="form.phonePlaceholder" placeholder="+84 (0) 123 456 789">
+              </div>
+
+              <div class="form-group">
+                <label for="subject" data-i18n="form.subject">Subject *</label>
+                <input type="text" id="subject" name="subject" required data-i18n="form.subjectPlaceholder" placeholder="Tour Inquiry">
+              </div>
+            </div>
+
+            <!-- Tour Interest -->
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="tour" data-i18n="form.tour">Interested in a Specific Tour?</label>
+                <select id="tour" name="tourInterest">
+                  <option value="">-- Select a Tour --</option>
+                  <option value="">Loading tours...</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Number of People & Dates -->
+            <div class="form-row">
+              <div class="form-group">
+                <label for="people" data-i18n="form.people">Number of People</label>
+                <input type="number" id="people" name="numberOfPeople" min="1" data-i18n="form.peoplePlaceholder" placeholder="1">
+              </div>
+
+              <div class="form-group">
+                <label for="budget" data-i18n="form.budget">Budget</label>
+                <select id="budget" name="budget">
+                  <option value="">-- Select Budget --</option>
+                  <option value="Budget">Budget</option>
+                  <option value="Standard">Standard</option>
+                  <option value="Luxury">Luxury</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="message" data-i18n="form.message">Message *</label>
+                <textarea id="message" name="message" required data-i18n="form.messagePlaceholder" placeholder="Tell us about your travel plans and any special requests..."></textarea>
+              </div>
+            </div>
+
+            <!-- Special Requests -->
+            <div class="form-row full">
+              <div class="form-group">
+                <label for="requests" data-i18n="form.requests">Special Requests</label>
+                <textarea id="requests" name="special_requests" data-i18n="form.requestsPlaceholder" placeholder="Any dietary requirements, accessibility needs, or other requests..."></textarea>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;" data-i18n="form.submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ Section -->
+  <section class="section" style="background-color: var(--neutral-light);">
+    <div class="container">
+      <div class="section-title">
+        <h2 data-i18n="contact.faq">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="row">
+        <div class="col-12 col-lg-6">
+          <div class="card">
+            <div class="card-body">
+              <h4 data-i18n="faq.q1">What's included in the tour price?</h4>
+              <p data-i18n="faq.a1">Most of our tours include accommodation, meals, transportation, and professional guide services. Please check the specific tour details for what's included.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card">
+            <div class="card-body">
+              <h4 data-i18n="faq.q2">What is the best time to visit?</h4>
+              <p data-i18n="faq.a2">Vietnam's mountain regions are best visited from October to May when the weather is cooler and drier. However, each region has its own optimal season.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card">
+            <div class="card-body">
+              <h4 data-i18n="faq.q3">Do I need a visa for Vietnam?</h4>
+              <p data-i18n="faq.a3">Visa requirements depend on your nationality. We recommend checking with the Vietnamese embassy or consulate in your country. We can assist with recommendations.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-6">
+          <div class="card">
+            <div class="card-body">
+              <h4 data-i18n="faq.q4">Can I customize my tour?</h4>
+              <p data-i18n="faq.a4">Absolutely! We offer customizable tours tailored to your preferences. Contact us to discuss your specific requirements.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h3 data-i18n="footer.about">About Us</h3>
+          <p data-i18n="footer.aboutText">Vietnamese Mountain Tour offers authentic experiences in Vietnam's most beautiful mountain regions.</p>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.quick">Quick Links</h3>
+          <ul>
+            <li><a href="/pages/index.html" data-i18n="nav.home">Home</a></li>
+            <li><a href="/pages/tours.html" data-i18n="nav.tours">Tours</a></li>
+            <li><a href="/pages/about.html" data-i18n="nav.about">About</a></li>
+            <li><a href="/pages/contact.html" data-i18n="nav.contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.contact">Contact Info</h3>
+          <ul>
+            <li>📧 <a href="mailto:info@vietnammountaintour.com">info@vietnammountaintour.com</a></li>
+            <li>📱 +84 (0) 123 456 789</li>
+            <li>📍 Hanoi, Vietnam</li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h3 data-i18n="footer.follow">Follow Us</h3>
+          <ul>
+            <li><a href="#" target="_blank">Facebook</a></li>
+            <li><a href="#" target="_blank">Instagram</a></li>
+            <li><a href="#" target="_blank">Twitter</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p data-i18n="footer.copyright">&copy; 2026 Vietnamese Mountain Tour. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+  <script>
+    // Load tours for dropdown
+    async function loadToursForDropdown() {
+      const data = await fetch('http://localhost:5000/api/tours?limit=100').then(r => r.json()).catch(() => null);
+      if (data && data.success) {
+        const select = document.getElementById('tour');
+        const tourId = app.getURLParameter('tour');
+        select.innerHTML = '<option value="">-- Select a Tour --</option>' + 
+          data.data.tours.map(tour => 
+            `<option value="${tour._id}" ${tourId === tour._id ? 'selected' : ''}>${tour.name} - $${tour.price}</option>`
+          ).join('');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', loadToursForDropdown);
+  </script>
+</body>
+</html>
